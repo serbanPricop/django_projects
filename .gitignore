@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# uv
+uv.lock
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+*.log
+
+# IDE — keep launch.json (shared debug config) but ignore everything else
+.vscode/*
+!.vscode/launch.json
+.idea/
+*.swp
+.DS_Store
+
+# Env
+.env
+.env.local
+
+.devcontainer/
+.mypy_cache/
+.pytest_cache/
+.vscode/
