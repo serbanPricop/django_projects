@@ -1,0 +1,36 @@
+[project]
+name = "project-portfolio"
+version = "0.1.0"
+description = "A small Django + DRF web app for showcasing personal/professional projects."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "django>=5.0,<6.0",
+    "djangorestframework>=3.15",
+    "django-filter>=24.2",
+    "django-cors-headers>=4.3",
+    "psycopg[binary]>=3.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "debugpy>=1.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "portfolio.settings"
+python_files = ["test_*.py"]
+testpaths = ["projects/tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: pure-python unit tests (no DB / no HTTP client)",
+    "integration: tests that exercise Django ORM and/or the DRF API",
+]
+
+[tool.setuptools]
+packages = ['frontend', 'projects', 'portfolio']
